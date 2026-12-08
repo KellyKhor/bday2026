@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your First Automatic — Seiko 5 Sports GMT SSK003K1</title>
+<meta name="description" content="A digital owner's guide to the Seiko 5 Sports GMT SSK003K1: how it works, what it can do, how to look after it, and some useful links.">
+<meta name="theme-color" content="#101C2C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23101C2C'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23B69A62' stroke-width='3'/%3E%3Cpath d='M32 32V16M32 32L44 38' stroke='%23F3EFE5' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --navy:#101C2C;
+  --navy-2:#16263b;
+  --cream:#F3EFE5;
+  --cream-2:#EAE4D3;
+  --gold:#B69A62;
+  --gold-ink:#7A6232;      /* darker gold for small text on cream (contrast) */
+  --char:#292929;
+  --grey:#A7A7A0;
+  --ink-soft:#55554F;
+  --red:#C8312B;
+  --serif:"Cormorant Garamond","Cormorant",Georgia,"Times New Roman",serif;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --gutter:clamp(20px,5vw,64px);
+  --max:1180px;
+  --nav-h:56px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--navy);color:var(--char);font-family:var(--sans);font-size:16px;line-height:1.65;overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body.no-scroll{overflow:hidden}
+img,svg{display:block;max-width:100%}
+[hidden]{display:none!important}
+a{color:inherit}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:200;background:var(--cream);color:var(--navy);padding:10px 14px;font-family:var(--mono);font-size:.75rem;text-decoration:none}
+.skip:focus{top:10px}
+
+/* paper grain */
+body::after{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;opacity:.10;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .6 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
+
+/* ---------- shared ---------- */
+section[id]{scroll-margin-top:calc(var(--nav-h) - 1px)}
+.sec{position:relative;padding:clamp(72px,11vw,140px) var(--gutter)}
+.wrap{max-width:var(--max);margin:0 auto}
+.on-cream{background:var(--cream);color:var(--char)}
+.on-navy{background:var(--navy);color:var(--cream)}
+
+.label{font-family:var(--mono);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;display:flex;align-items:center;gap:14px;color:var(--gold-ink)}
+.on-navy .label{color:var(--gold)}
+.label::after{content:"";flex:1;height:1px;background:currentColor;opacity:.35}
+.h2{font-family:var(--serif);font-weight:500;font-size:clamp(2.3rem,6.4vw,4.4rem);line-height:1.02;letter-spacing:-.012em;margin:.55em 0 .35em;text-wrap:balance}
+.h2 em{font-style:italic;color:var(--gold-ink)}
+.on-navy .h2 em{color:var(--gold)}
+.lede{max-width:56ch;font-size:1.05rem;color:var(--ink-soft)}
+.on-navy .lede{color:var(--grey)}
+.mono{font-family:var(--mono)}
+
+.reveal{opacity:1}
+.js .reveal{opacity:0;transform:translateY(16px);transition:opacity .8s ease,transform .8s ease}
+.js .reveal.in{opacity:1;transform:none}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;inset:0 0 auto 0;height:var(--nav-h);z-index:50;display:flex;align-items:center;justify-content:space-between;padding:0 var(--gutter);background:rgba(16,28,44,.95);border-bottom:1px solid rgba(243,239,229,.12);color:var(--cream)}
+.nav a{text-decoration:none}
+.nav-brand{font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+.nav-brand .long{display:none}
+.nav-brand .ref{color:var(--gold)}
+@media(min-width:560px){.nav-brand .long{display:inline;margin-right:8px}}
+.nav-links{display:none;gap:28px}
+.nav-links a{font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;opacity:.7;padding:6px 0;border-bottom:1px solid transparent;transition:opacity .25s,border-color .25s}
+.nav-links a:hover,.nav-links a[aria-current="true"]{opacity:1;border-color:var(--gold)}
+.nav-right{display:flex;align-items:center;gap:18px}
+.nav-clock{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;color:var(--grey);font-variant-numeric:tabular-nums}
+.menu-btn{font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--cream);background:none;border:1px solid rgba(243,239,229,.35);padding:9px 12px;min-height:40px;cursor:pointer}
+.menu-btn:hover{border-color:var(--gold)}
+@media(min-width:960px){.nav-links{display:flex}.menu-btn{display:none}}
+
+.menu{position:fixed;inset:var(--nav-h) 0 0 0;z-index:49;background:var(--navy);color:var(--cream);padding:40px var(--gutter);visibility:hidden;opacity:0;transition:opacity .3s,visibility .3s;overflow:auto}
+.menu.open{visibility:visible;opacity:1}
+.menu a{display:flex;align-items:baseline;gap:18px;text-decoration:none;font-family:var(--serif);font-size:clamp(1.9rem,8vw,2.6rem);padding:16px 0;border-bottom:1px solid rgba(243,239,229,.14)}
+.menu a span{font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;color:var(--gold)}
+
+/* ---------- hero ---------- */
+.hero{padding-top:calc(var(--nav-h) + clamp(28px,5vw,64px));padding-bottom:0;min-height:100vh;min-height:100svh;display:flex}
+.hero .wrap{width:100%;display:flex;flex-direction:column}
+.hero-grid{display:grid;grid-template-columns:1fr;gap:clamp(20px,4vw,48px);align-items:center;flex:1;padding-bottom:clamp(28px,5vw,48px)}
+@media(min-width:900px){.hero-grid{grid-template-columns:1.12fr .88fr}}
+.hero-no{font-family:var(--mono);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:14px;margin-bottom:clamp(22px,4vw,40px)}
+.hero-no::after{content:"";width:56px;height:1px;background:var(--gold);opacity:.6}
+h1{font-weight:500}
+.h1-pre{display:block;font-family:var(--serif);font-size:clamp(1.05rem,3.6vw,1.7rem);letter-spacing:.26em;text-transform:uppercase;color:var(--cream);opacity:.92;margin-bottom:.5em}
+.h1-main{display:block;font-family:var(--serif);font-size:clamp(2.7rem,10.5vw,6.6rem);line-height:.94;letter-spacing:.01em;text-transform:uppercase;text-wrap:balance}
+.h1-ref{display:inline-flex;align-items:center;gap:16px;margin-top:clamp(18px,3vw,30px);font-family:var(--mono);font-size:clamp(.95rem,3.4vw,1.35rem);letter-spacing:.3em;color:var(--gold);font-weight:500}
+.h1-ref::before,.h1-ref::after{content:"";width:clamp(24px,6vw,56px);height:1px;background:var(--gold);opacity:.7}
+.hero-sub{margin-top:clamp(22px,4vw,36px);font-family:var(--serif);font-style:italic;font-size:clamp(1.25rem,3.8vw,1.75rem);color:var(--grey);max-width:30ch;line-height:1.3}
+
+.watch-fig{position:relative;width:min(100%,420px);margin:0 auto}
+.watch-fig::before{content:"";position:absolute;left:50%;top:46%;width:118%;aspect-ratio:1;transform:translate(-50%,-50%);border:1px solid rgba(182,154,98,.28);border-radius:50%;pointer-events:none}
+.watch-fig::after{content:"";position:absolute;left:50%;top:46%;width:136%;aspect-ratio:1;transform:translate(-50%,-50%);border:1px dashed rgba(167,167,160,.16);border-radius:50%;pointer-events:none}
+.watch-fig svg,.watch-photo{position:relative;z-index:1;width:100%;height:auto}
+.watch-photo{object-fit:contain}
+.watch-fig figcaption{position:relative;z-index:1;margin-top:10px;text-align:center;font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
+
+.hero-specs{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid rgba(243,239,229,.18)}
+@media(min-width:760px){.hero-specs{grid-template-columns:repeat(4,1fr)}}
+.hero-specs>div{padding:18px 16px 18px 0;border-bottom:1px solid rgba(243,239,229,.1)}
+@media(min-width:760px){.hero-specs>div{border-bottom:0;border-left:1px solid rgba(243,239,229,.1);padding-left:20px}.hero-specs>div:first-child{border-left:0;padding-left:0}}
+.hero-specs dt{font-family:var(--mono);font-size:.64rem;letter-spacing:.18em;text-transform:uppercase;color:var(--grey);margin-bottom:6px}
+.hero-specs dd{font-family:var(--mono);font-size:.92rem;color:var(--cream);letter-spacing:.04em}
+.scroll-cue{display:flex;flex-direction:column;align-items:center;gap:10px;padding:22px 0 26px;text-decoration:none;font-family:var(--mono);font-size:.64rem;letter-spacing:.3em;text-transform:uppercase;color:var(--grey);transition:color .3s}
+.scroll-cue:hover{color:var(--gold)}
+.scroll-cue i{display:block;width:1px;height:38px;background:linear-gradient(var(--gold),var(--gold)) no-repeat top/100% 40%,rgba(243,239,229,.2);animation:cue 2.2s ease-in-out infinite}
+@keyframes cue{0%{background-position:top}50%{background-position:bottom}100%{background-position:top}}
+
+/* ---------- section 02 cards ---------- */
+.cards{margin-top:clamp(36px,6vw,64px);display:grid;grid-template-columns:1fr;border-top:1px solid rgba(41,41,41,.3);border-left:1px solid rgba(41,41,41,.3)}
+@media(min-width:700px){.cards{grid-template-columns:1fr 1fr}}
+@media(min-width:1040px){.cards{grid-template-columns:repeat(3,1fr)}}
+.card{position:relative;padding:clamp(24px,3.4vw,38px);border-right:1px solid rgba(41,41,41,.3);border-bottom:1px solid rgba(41,41,41,.3);transition:background .35s ease;min-height:100%}
+.card::before{content:"";position:absolute;left:-1px;top:-1px;height:3px;width:0;background:var(--gold);transition:width .5s ease}
+.card:hover{background:var(--cream-2)}
+.card:hover::before{width:calc(100% + 1px)}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:22px}
+.card-num{font-family:var(--serif);font-size:clamp(3rem,6vw,4.2rem);line-height:.8;font-weight:400;color:var(--gold-ink)}
+.card-tag{font-family:var(--mono);font-size:.64rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);text-align:right;padding-top:4px}
+.card h3{font-family:var(--serif);font-weight:600;font-size:clamp(1.5rem,3.2vw,1.85rem);line-height:1.12;margin-bottom:.6em}
+.card p{color:var(--ink-soft);font-size:.98rem}
+
+/* instruments */
+.inst-wrap{margin-top:clamp(56px,9vw,104px);display:grid;grid-template-columns:1fr;gap:clamp(40px,6vw,72px)}
+@media(min-width:960px){.inst-wrap{grid-template-columns:1fr 1fr;align-items:start}}
+.inst{border-top:3px solid var(--char);padding-top:18px}
+.inst-label{font-family:var(--mono);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-ink)}
+.inst h3{font-family:var(--serif);font-weight:500;font-size:clamp(1.8rem,4vw,2.4rem);line-height:1.08;margin:.3em 0 .4em}
+.inst>p{color:var(--ink-soft);max-width:48ch}
+.readout{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid rgba(41,41,41,.3);border-bottom:1px solid rgba(41,41,41,.3);margin:22px 0 4px}
+.readout>div{padding:14px 0}
+.readout>div+div{padding-left:18px;border-left:1px solid rgba(41,41,41,.2)}
+.readout span{display:block;font-family:var(--mono);font-size:.64rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:4px}
+.readout b{font-family:var(--mono);font-weight:500;font-size:1.05rem;color:var(--char);font-variant-numeric:tabular-nums}
+
+.gauge{position:relative;margin:30px 0 8px;padding-bottom:30px}
+.gauge-track{position:relative;height:20px;border:1px solid var(--char);background:rgba(255,255,255,.35)}
+.gauge-fill{position:absolute;left:0;top:0;bottom:0;width:100%;background:var(--gold);transition:width .5s ease}
+.gauge-tick{position:absolute;top:20px;width:1px;height:8px;background:var(--char)}
+.gauge-tick span{position:absolute;top:10px;left:0;transform:translateX(-50%);font-family:var(--mono);font-size:.62rem;color:var(--ink-soft);white-space:nowrap}
+.range-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:8px;font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+.range-row output{color:var(--char);font-size:.9rem;letter-spacing:.05em}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:transparent;margin:6px 0 0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:1px;background:var(--char)}
+input[type=range]::-moz-range-track{height:1px;background:var(--char)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-10px;background:var(--char);border:3px solid var(--cream);box-shadow:0 0 0 1px var(--char)}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;background:var(--char);border:3px solid var(--cream);border-radius:0;box-shadow:0 0 0 1px var(--char)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;padding:10px 12px;min-height:40px;background:transparent;color:var(--char);border:1px solid rgba(41,41,41,.4);cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.chip:hover,.chip[aria-pressed="true"]{background:var(--char);color:var(--cream);border-color:var(--char)}
+.note{margin-top:16px;font-family:var(--mono);font-size:.72rem;line-height:1.7;color:var(--ink-soft);max-width:56ch}
+
+.gmt-svg{width:min(100%,340px);margin:26px auto 0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:center;margin:14px 0 4px;font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:8px;vertical-align:-1px}
+.legend .r{background:var(--red)}
+.legend .g{background:var(--gold);border-radius:50%}
+
+/* ---------- section 03 facts ---------- */
+.facts-top{display:grid;grid-template-columns:1fr;gap:clamp(36px,6vw,72px);margin-top:clamp(32px,5vw,56px);align-items:center}
+@media(min-width:900px){.facts-top{grid-template-columns:.95fr 1.05fr}}
+.movement-fig{width:min(100%,440px);margin:0 auto}
+.movement-fig figcaption{margin-top:12px;text-align:center;font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
+.bignums{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid rgba(243,239,229,.25);border-left:1px solid rgba(243,239,229,.25)}
+.bignum{padding:clamp(18px,3vw,30px);border-right:1px solid rgba(243,239,229,.25);border-bottom:1px solid rgba(243,239,229,.25);transition:background .3s}
+.bignum:hover{background:rgba(243,239,229,.04)}
+.bignum b{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(2.6rem,7vw,4.4rem);line-height:.95;color:var(--cream)}
+.bignum b small{font-family:var(--mono);font-size:.3em;letter-spacing:.1em;color:var(--gold);margin-left:6px;font-weight:400}
+.bignum span{display:block;margin:12px 0 8px;font-family:var(--mono);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.bignum p{font-size:.9rem;color:var(--grey);line-height:1.5}
+.spec-title{margin:clamp(48px,8vw,88px) 0 0;display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-family:var(--mono);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.spec-list{display:grid;grid-template-columns:1fr;column-gap:clamp(32px,6vw,80px);margin-top:14px;border-top:1px solid rgba(243,239,229,.3)}
+@media(min-width:800px){.spec-list{grid-template-columns:1fr 1fr}}
+.spec-list>div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:13px 0;border-bottom:1px solid rgba(243,239,229,.12)}
+.spec-list dt{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);flex:0 0 auto}
+.spec-list dd{font-family:var(--mono);font-size:.84rem;color:var(--cream);text-align:right;letter-spacing:.02em}
+.src{margin-top:18px;font-family:var(--mono);font-size:.66rem;letter-spacing:.06em;color:var(--grey);line-height:1.7}
+
+/* ---------- section 04 care ---------- */
+.care-grid{display:grid;grid-template-columns:1fr;gap:clamp(36px,6vw,72px);margin-top:clamp(32px,5vw,56px)}
+@media(min-width:860px){.care-grid{grid-template-columns:1fr 1fr}}
+.care-col h3{display:flex;align-items:baseline;justify-content:space-between;gap:14px;font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(2.2rem,5.5vw,3.4rem);line-height:1;padding-bottom:14px;border-bottom:3px solid var(--char)}
+.care-col h3 small{font-family:var(--mono);font-style:normal;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-ink)}
+.care-col li{display:grid;grid-template-columns:26px 1fr;gap:16px;align-items:start;padding:18px 0;border-bottom:1px solid rgba(41,41,41,.2);transition:padding-left .3s ease}
+.care-col li:hover{padding-left:6px}
+.care-col li strong{display:block;font-weight:500;color:var(--char);line-height:1.4}
+.care-col li span.t{display:block;margin-top:3px;font-size:.9rem;color:var(--ink-soft);line-height:1.5}
+.mark{position:relative;width:22px;height:22px;margin-top:2px;border:1px solid var(--gold-ink);border-radius:50%}
+.do .mark::after{content:"";position:absolute;left:6px;top:3px;width:6px;height:11px;border:solid var(--gold-ink);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.dont .mark{border-color:var(--char)}
+.dont .mark::before,.dont .mark::after{content:"";position:absolute;left:5px;top:10px;width:10px;height:1.5px;background:var(--char);transform:rotate(45deg)}
+.dont .mark::after{transform:rotate(-45deg)}
+.rate{margin-top:clamp(40px,7vw,72px);display:grid;grid-template-columns:1fr;border-top:1px solid rgba(41,41,41,.3)}
+@media(min-width:760px){.rate{grid-template-columns:repeat(3,1fr)}}
+.rate>div{padding:20px 0;border-bottom:1px solid rgba(41,41,41,.2)}
+@media(min-width:760px){.rate>div{padding:22px 22px 22px 0;border-bottom:0}.rate>div+div{padding-left:22px;border-left:1px solid rgba(41,41,41,.2)}}
+.rate span{display:block;font-family:var(--mono);font-size:.64rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-ink);margin-bottom:6px}
+.rate b{display:block;font-family:var(--mono);font-weight:500;font-size:1.05rem;color:var(--char);margin-bottom:6px}
+.rate p{font-size:.88rem;color:var(--ink-soft);line-height:1.5}
+
+/* ---------- section 05 resources ---------- */
+.res-grid{display:grid;grid-template-columns:1fr;gap:clamp(24px,4vw,40px);margin-top:clamp(32px,5vw,56px)}
+@media(min-width:760px){.res-grid{grid-template-columns:1fr 1fr}}
+.res{display:flex;flex-direction:column;border:1px solid rgba(243,239,229,.2);background:rgba(243,239,229,.02);transition:border-color .35s,transform .35s,background .35s}
+.res:hover{border-color:var(--gold);transform:translateY(-4px);background:rgba(243,239,229,.04)}
+.thumb{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#0b1522;border-bottom:1px solid rgba(243,239,229,.2)}
+.thumb-fb{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:16px 18px;background:var(--navy-2)}
+.thumb-fb::before{content:"";position:absolute;left:50%;top:50%;width:62%;aspect-ratio:1;transform:translate(-50%,-50%);border:1px solid rgba(182,154,98,.5);border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(182,154,98,.55) 0 .7deg,transparent .7deg 30deg)}
+.thumb-fb::after{content:"";position:absolute;left:50%;top:50%;width:44%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:var(--navy-2)}
+.thumb-fb span{position:relative;z-index:1;font-family:var(--mono);font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.85);transition:transform .7s ease}
+.res:hover .thumb img{transform:scale(1.04)}
+.play{position:absolute;left:50%;top:50%;z-index:2;width:62px;height:62px;margin:-31px 0 0 -31px;border:1px solid var(--cream);border-radius:50%;background:rgba(16,28,44,.6);display:grid;place-items:center;transition:background .3s,border-color .3s}
+.play::before{content:"";margin-left:4px;border-left:15px solid var(--cream);border-top:9px solid transparent;border-bottom:9px solid transparent;transition:border-color .3s}
+.res:hover .play{background:var(--gold);border-color:var(--gold)}
+.res:hover .play::before{border-left-color:var(--navy)}
+.res-body{display:flex;flex-direction:column;flex:1;padding:clamp(20px,3vw,28px)}
+.res-no{font-family:var(--mono);font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.res h3{font-family:var(--serif);font-weight:500;font-size:clamp(1.45rem,3.2vw,1.8rem);line-height:1.12;letter-spacing:.04em;text-transform:uppercase;margin:.5em 0 .5em}
+.res p{color:var(--grey);font-size:.95rem;margin-bottom:22px}
+.btn{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:12px;min-height:46px;padding:12px 18px;border:1px solid var(--gold);color:var(--cream);text-decoration:none;font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;transition:background .3s,color .3s}
+.btn:hover{background:var(--gold);color:var(--navy)}
+.btn svg{width:14px;height:14px;transition:transform .3s}
+.btn:hover svg{transform:translate(2px,-2px)}
+
+/* ---------- footer + back to top ---------- */
+.foot{background:var(--char);color:var(--grey);padding:clamp(40px,7vw,72px) var(--gutter) calc(40px + env(safe-area-inset-bottom))}
+.foot .wrap{display:grid;gap:22px}
+.foot-brand{font-family:var(--serif);font-size:1.6rem;color:var(--cream)}
+.foot-brand span{font-family:var(--mono);font-size:.7rem;letter-spacing:.2em;color:var(--gold);margin-left:10px;vertical-align:middle}
+.foot p{font-size:.82rem;max-width:72ch;line-height:1.7}
+.foot hr{border:0;border-top:1px solid rgba(243,239,229,.14);width:100%;margin:0}
+.to-top{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:60;width:48px;height:48px;display:grid;place-items:center;background:var(--navy);color:var(--gold);border:1px solid var(--gold);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .3s,transform .3s,visibility .3s,background .3s,color .3s}
+.to-top.show{opacity:1;visibility:visible;transform:none}
+.to-top:hover{background:var(--gold);color:var(--navy)}
+.to-top svg{width:16px;height:16px}
+
+/* ---------- movement animation ---------- */
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes osc{from{transform:rotate(-100deg)}to{transform:rotate(100deg)}}
+.spin-a{animation:spin 26s linear infinite}
+.spin-b{animation:spin 20s linear infinite reverse}
+.spin-c{animation:spin 34s linear infinite}
+.spin-rotor{animation:spin 48s linear infinite}
+.osc{animation:osc 1.4s ease-in-out infinite alternate}
+@media (prefers-reduced-motion:reduce){
+  .spin-a,.spin-b,.spin-c,.spin-rotor,.osc,.scroll-cue i{animation:none}
+  .js .reveal{opacity:1;transform:none;transition:none}
+  .res,.card,.card::before,.care-col li{transition:none}
+}
+@media print{.nav,.to-top,.menu,body::after{display:none}}
+
+/* ---------- iPhone (incl. 17 Pro Max, 440 x 956) ---------- */
+:root{--safe-t:env(safe-area-inset-top,0px);--safe-l:env(safe-area-inset-left,0px);--safe-r:env(safe-area-inset-right,0px)}
+.nav{height:calc(var(--nav-h) + var(--safe-t));padding-top:var(--safe-t);padding-left:max(var(--gutter),var(--safe-l));padding-right:max(var(--gutter),var(--safe-r))}
+.menu{top:calc(var(--nav-h) + var(--safe-t));padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
+.hero{padding-top:calc(var(--nav-h) + var(--safe-t) + clamp(28px,5vw,64px))}
+section[id]{scroll-margin-top:calc(var(--nav-h) + var(--safe-t) - 1px)}
+.sec,.foot,.menu{padding-left:max(var(--gutter),var(--safe-l));padding-right:max(var(--gutter),var(--safe-r))}
+.menu-btn,.chip{min-height:44px}
+.menu-btn,.chip,.btn,.to-top,input[type=range]{touch-action:manipulation}
+@media(max-width:500px){
+  .bignums{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bignum b{font-size:2.3rem}
+  .watch-fig{width:min(82%,360px)}
+  .sec{padding-top:72px;padding-bottom:72px}
+  .hero-specs dt,.bignum span,.rate span,.readout span,.card-tag,.res-no,.spec-list dt,.legend,.src,.movement-fig figcaption,.watch-fig figcaption{font-size:.7rem;letter-spacing:.12em}
+  .foot{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+}
+</style>
+</head>
+
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- NAV -->
+<header class="nav">
+  <a class="nav-brand" href="#intro" aria-label="Back to the start"><span class="long">Seiko 5 Sports GMT</span><span class="ref">SSK003K1</span></a>
+  <nav class="nav-links" aria-label="Sections">
+    <a href="#intro" data-spy="intro">01 Intro</a>
+    <a href="#getting-to-know" data-spy="getting-to-know">02 Know it</a>
+    <a href="#facts" data-spy="facts">03 Facts</a>
+    <a href="#care" data-spy="care">04 Care</a>
+    <a href="#links" data-spy="links">05 Links</a>
+  </nav>
+  <div class="nav-right">
+    <span class="nav-clock" id="navClock" aria-hidden="true">--:--:--</span>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+</header>
+<nav class="menu" id="menu" aria-label="Sections (mobile)" aria-hidden="true">
+  <a href="#intro"><span>01</span>Introduction</a>
+  <a href="#getting-to-know"><span>02</span>Getting to know it</a>
+  <a href="#facts"><span>03</span>A few facts</a>
+  <a href="#care"><span>04</span>Taking care</a>
+  <a href="#links"><span>05</span>Useful links</a>
+</nav>
+
+<main id="main">
+
+<!-- ============ 01 HERO ============ -->
+<section class="sec hero on-navy" id="intro" aria-labelledby="hero-title">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-text">
+        <p class="hero-no">Owner's guide &mdash; No. 01</p>
+        <h1 id="hero-title">
+          <span class="h1-pre">Your first automatic</span>
+          <span class="h1-main">Seiko 5 Sports GMT</span>
+          <span class="h1-ref">SSK003K1</span>
+        </h1>
+        <p class="hero-sub">A few things worth knowing about your new watch :D</p>
+      </div>
+
+      <figure class="watch-fig">
+        <!-- Optional: set CONFIG.watchPhoto in the script at the bottom to a photo URL/path to replace this illustration. -->
+        <img class="watch-photo" id="watchPhoto" alt="Seiko 5 Sports GMT SSK003K1" hidden>
+        <svg id="watchSvg" viewBox="0 30 500 740" role="img" aria-labelledby="watchT watchD">
+          <title id="watchT">Seiko 5 Sports GMT SSK003K1</title>
+          <desc id="watchD">Illustration of a stainless steel automatic watch on a bracelet, with a blue dial, a blue and black 24-hour bezel, and a red-tipped GMT hand. The hands show the current time.</desc>
+          <defs>
+            <linearGradient id="steelV" x1="0" x2="1" y1="0" y2="0">
+              <stop offset="0" stop-color="#737a81"/><stop offset=".22" stop-color="#c7ccd0"/><stop offset=".5" stop-color="#9aa1a7"/><stop offset=".78" stop-color="#cfd3d6"/><stop offset="1" stop-color="#737a81"/>
+            </linearGradient>
+            <linearGradient id="steelD" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#e6e9eb"/><stop offset=".5" stop-color="#8d9399"/><stop offset="1" stop-color="#d2d6d9"/>
+            </linearGradient>
+            <radialGradient id="dialG" cx=".5" cy=".4" r=".68">
+              <stop offset="0" stop-color="#2d5ba3"/><stop offset=".7" stop-color="#1c3d7b"/><stop offset="1" stop-color="#142c5d"/>
+            </radialGradient>
+            <linearGradient id="fadeV" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#000"/><stop offset=".2" stop-color="#fff"/><stop offset=".8" stop-color="#fff"/><stop offset="1" stop-color="#000"/>
+            </linearGradient>
+            <mask id="braceMask" maskUnits="userSpaceOnUse" x="0" y="0" width="500" height="800"><rect x="0" y="0" width="500" height="800" fill="url(#fadeV)"/></mask>
+          </defs>
+
+          <!-- bracelet -->
+          <g mask="url(#braceMask)">
+            <rect x="154" y="0" width="192" height="800" fill="url(#steelV)"/>
+            <g id="braceLinks"></g>
+            <rect x="198" y="0" width="104" height="800" fill="rgba(255,255,255,.16)"/>
+            <line x1="198" y1="0" x2="198" y2="800" stroke="rgba(0,0,0,.28)" stroke-width="1.2"/>
+            <line x1="302" y1="0" x2="302" y2="800" stroke="rgba(0,0,0,.28)" stroke-width="1.2"/>
+          </g>
+          <!-- lugs -->
+          <g fill="url(#steelV)" stroke="#5a6067" stroke-width="1.4">
+            <rect x="142" y="212" width="22" height="64" rx="4"/><rect x="336" y="212" width="22" height="64" rx="4"/>
+            <rect x="142" y="524" width="22" height="64" rx="4"/><rect x="336" y="524" width="22" height="64" rx="4"/>
+          </g>
+          <!-- crown (4 o'clock) -->
+          <g transform="rotate(120 250 400)">
+            <rect x="237" y="184" width="26" height="30" rx="2" fill="url(#steelV)" stroke="#5a6067" stroke-width="1.2"/>
+            <g stroke="#5a6067" stroke-width="1"><line x1="242" y1="186" x2="242" y2="212"/><line x1="247" y1="186" x2="247" y2="212"/><line x1="253" y1="186" x2="253" y2="212"/><line x1="258" y1="186" x2="258" y2="212"/></g>
+          </g>
+          <!-- case -->
+          <circle cx="250" cy="400" r="192" fill="url(#steelD)" stroke="#50565c" stroke-width="2"/>
+          <circle cx="250" cy="400" r="187.5" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1"/>
+          <!-- bezel: night (top) black, day (bottom) blue -->
+          <path d="M66 400 A184 184 0 0 1 434 400 L400 400 A150 150 0 0 0 100 400 Z" fill="#14171b"/>
+          <path d="M66 400 A184 184 0 0 0 434 400 L400 400 A150 150 0 0 1 100 400 Z" fill="#1d3f86"/>
+          <circle cx="250" cy="400" r="184" fill="none" stroke="#0a0c0e" stroke-width="1.2"/>
+          <circle cx="250" cy="400" r="150" fill="none" stroke="#0a0c0e" stroke-width="1.2"/>
+          <g id="bezelMarks"></g>
+          <!-- dial -->
+          <circle cx="250" cy="400" r="148" fill="url(#dialG)" stroke="#0b1a37" stroke-width="2"/>
+          <g id="dialMarks"></g>
+          <!-- dial text -->
+          <g fill="#fff" font-family="Inter, Arial, sans-serif" text-anchor="middle">
+            <text x="250" y="338" font-size="15" font-weight="500" letter-spacing="5">SEIKO</text>
+            <text x="250" y="355" font-size="9" letter-spacing="4">5 SPORTS</text>
+            <text x="250" y="466" font-size="8" letter-spacing="3" fill-opacity=".85">AUTOMATIC</text>
+          </g>
+          <!-- date window -->
+          <rect x="316" y="386" width="44" height="28" fill="#f1f1ee" stroke="#aeb3b9" stroke-width="2"/>
+          <text id="dateText" x="338" y="406" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="16" font-weight="500" fill="#111">1</text>
+          <!-- hands -->
+          <g id="hGmt">
+            <line x1="250" y1="418" x2="250" y2="296" stroke="#C8312B" stroke-width="2.4"/>
+            <polygon points="250,258 258.5,300 241.5,300" fill="#C8312B"/>
+          </g>
+          <g id="hHour">
+            <path d="M250 298 L259 336 L259 402 L241 402 L241 336 Z" fill="#d9dde1" stroke="#7b828a" stroke-width="1"/>
+            <rect x="246.5" y="318" width="7" height="70" fill="#eef4de"/>
+          </g>
+          <g id="hMin">
+            <path d="M250 262 L255 298 L255 402 L245 402 L245 298 Z" fill="#d9dde1" stroke="#7b828a" stroke-width="1"/>
+            <rect x="248" y="276" width="4" height="98" fill="#eef4de"/>
+          </g>
+          <g id="hSec">
+            <line x1="250" y1="440" x2="250" y2="256" stroke="#eceef0" stroke-width="1.6"/>
+            <rect x="247" y="418" width="6" height="26" fill="#eceef0"/>
+            <circle cx="250" cy="322" r="4" fill="#eef4de" stroke="#9aa2ab" stroke-width=".8"/>
+          </g>
+          <circle cx="250" cy="400" r="7.5" fill="#cdd1d5" stroke="#6d747b" stroke-width="1"/>
+          <circle cx="250" cy="400" r="2.5" fill="#2b2f34"/>
+          <!-- crystal glint -->
+          <path d="M128 330 A146 146 0 0 1 292 256" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <figcaption>Fig. 01 &mdash; Seiko 5 Sports GMT, ref. SSK003K1</figcaption>
+      </figure>
+    </div>
+
+    <dl class="hero-specs" aria-label="Key specifications">
+      <div><dt>Model</dt><dd>SSK003K1</dd></div>
+      <div><dt>Movement</dt><dd>4R34 Automatic</dd></div>
+      <div><dt>Power reserve</dt><dd>Approx. 41 hours</dd></div>
+      <div><dt>Water resistance</dt><dd>10 bar</dd></div>
+    </dl>
+    <a class="scroll-cue" href="#getting-to-know" aria-label="Scroll to the next section"><span>Scroll</span><i aria-hidden="true"></i></a>
+  </div>
+</section>
+
+<!-- ============ 02 GETTING TO KNOW ============ -->
+<section class="sec on-cream" id="getting-to-know" aria-labelledby="know-title">
+  <div class="wrap">
+    <p class="label reveal">Section 02 &mdash; The basics</p>
+    <h2 class="h2 reveal" id="know-title">Getting to know <em>your watch</em></h2>
+    <p class="lede reveal">Six things that are good to know before the first wear. Nothing scary, promise.</p>
+
+    <ol class="cards">
+      <li class="card reveal">
+        <div class="card-top"><span class="card-num">01</span><span class="card-tag">Power</span></div>
+        <h3>No battery needed</h3>
+        <p>Your watch is powered by the movement of your wrist. As you move throughout the day, its mainspring winds itself to keep the watch running.</p>
+      </li>
+      <li class="card reveal">
+        <div class="card-top"><span class="card-num">02</span><span class="card-tag">Reserve</span></div>
+        <h3>It has a 41-hour power reserve</h3>
+        <p>When fully wound, it'll continue running for approximately 41 hours, even when you're not wearing it. Leave it unworn for longer and it'll eventually stop. That's expected and nothing to worry about.</p>
+      </li>
+      <li class="card reveal">
+        <div class="card-top"><span class="card-num">03</span><span class="card-tag">Winding</span></div>
+        <h3>You can wind it yourself</h3>
+        <p>If your watch stops, gently turn the crown clockwise while it's pushed in until the seconds hand starts moving. You can continue winding it to fully wind the mainspring.</p>
+      </li>
+      <li class="card reveal">
+        <div class="card-top"><span class="card-num">04</span><span class="card-tag">Dual time</span></div>
+        <h3>It's a GMT watch</h3>
+        <p>The extra red-tipped hand tracks a second time zone using the 24-hour scale. You can use it during our travels hehe &lt;3</p>
+      </li>
+      <li class="card reveal">
+        <div class="card-top"><span class="card-num">05</span><span class="card-tag">Date</span></div>
+        <h3>Mind the date</h3>
+        <p>Avoid adjusting the date between 9 PM and 3 AM. This is when the date-changing mechanism is engaged, and adjusting it during this period can cause problems.</p>
+      </li>
+      <li class="card reveal">
+        <div class="card-top"><span class="card-num">06</span><span class="card-tag">Magnetism</span></div>
+        <h3>Keep it away from strong magnets</h3>
+        <p>Strong magnetic fields can affect its timekeeping. Try not to leave it next to strong magnetic sources for prolonged periods. Be mindful when storing it near things such as MagSafe accessories, wireless chargers, etc!</p>
+      </li>
+    </ol>
+
+    <div class="inst-wrap">
+      <!-- Instrument A: power reserve -->
+      <div class="inst reveal" aria-labelledby="pr-title">
+        <p class="inst-label">Instrument A &mdash; Power reserve</p>
+        <h3 id="pr-title">How long will it keep going?</h3>
+        <p>Slide to see roughly how much of the reserve is left if you take a fully wound watch off your wrist.</p>
+
+        <div class="gauge" role="img" aria-label="Power reserve gauge, 41 hours at full">
+          <div class="gauge-track"><div class="gauge-fill" id="prFill"></div></div>
+          <div id="prTicks"></div>
+        </div>
+
+        <div class="range-row"><label for="prRange">Time off the wrist</label><output id="prOut" for="prRange">0 h</output></div>
+        <input type="range" id="prRange" min="0" max="60" step="1" value="0">
+
+        <div class="chips" role="group" aria-label="Quick examples">
+          <button class="chip" type="button" data-h="0">Just wound</button>
+          <button class="chip" type="button" data-h="8">Overnight</button>
+          <button class="chip" type="button" data-h="24">One day</button>
+          <button class="chip" type="button" data-h="48">Weekend</button>
+        </div>
+
+        <div class="readout">
+          <div><span>Reserve left</span><b id="prRem">41 h</b></div>
+          <div><span>Status</span><b id="prStatus">Running</b></div>
+        </div>
+        <p class="note" id="prNote">Approximate, based on Seiko's stated power reserve of approx. 41 hours.</p>
+      </div>
+
+      <!-- Instrument B: GMT -->
+      <div class="inst reveal" aria-labelledby="gmt-title">
+        <p class="inst-label">Instrument B &mdash; Reading the GMT hand</p>
+        <h3 id="gmt-title">One hand, one extra time zone</h3>
+        <p>The red hand circles the dial once every 24 hours, so it points at a time on the 24-hour scale: midnight at the top, noon at the bottom. Pick a time difference and watch it move.</p>
+
+        <svg class="gmt-svg" id="gmtSvg" viewBox="0 0 360 360" role="img" aria-label="24-hour dial showing the GMT hand pointing at the time in a second time zone"></svg>
+        <div class="legend"><span><i class="r"></i>Second time zone (red hand)</span><span><i class="g"></i>Your own time</span></div>
+
+        <div class="range-row"><label for="gmtRange">Second zone is</label><output id="gmtOut" for="gmtRange">8 h behind you</output></div>
+        <input type="range" id="gmtRange" min="-12" max="14" step="0.5" value="-8">
+
+        <div class="readout">
+          <div><span>Your time</span><b id="gmtHome">--:--</b></div>
+          <div><span>Second zone</span><b id="gmtAway">--:--</b></div>
+        </div>
+        <p class="note">To set it on the watch: pull the crown out to the first click and turn it clockwise. The how-to video in section 05 shows it properly.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 FACTS ============ -->
+<section class="sec on-navy" id="facts" aria-labelledby="facts-title">
+  <div class="wrap">
+    <p class="label reveal">Section 03 &mdash; Specifications</p>
+    <h2 class="h2 reveal" id="facts-title">A few <em>facts</em></h2>
+
+    <div class="facts-top">
+      <figure class="movement-fig reveal">
+        <svg id="moveSvg" viewBox="0 0 400 400" role="img" aria-labelledby="moveT moveD">
+          <title id="moveT">The 4R34 movement seen through the case back</title>
+          <desc id="moveD">A stylised illustration of an automatic movement behind a see-through case back: gears, red jewels, a balance wheel and a semicircular rotor.</desc>
+          <defs>
+            <linearGradient id="ringG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2e5e8"/><stop offset=".5" stop-color="#8b9197"/><stop offset="1" stop-color="#cfd3d6"/></linearGradient>
+            <linearGradient id="rotG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d7dadd"/><stop offset=".55" stop-color="#8f959b"/><stop offset="1" stop-color="#bfc4c8"/></linearGradient>
+            <pattern id="perlage" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="5" fill="none" stroke="rgba(255,255,255,.13)" stroke-width="1"/></pattern>
+          </defs>
+          <circle cx="200" cy="200" r="194" fill="url(#ringG)" stroke="#4d5359" stroke-width="2"/>
+          <g id="notches"></g>
+          <circle cx="200" cy="200" r="162" fill="#0c1520" stroke="#3a4048" stroke-width="3"/>
+          <circle cx="200" cy="200" r="150" fill="#9c8451"/>
+          <circle cx="200" cy="200" r="150" fill="url(#perlage)"/>
+          <circle cx="200" cy="200" r="150" fill="none" stroke="#6f5d38" stroke-width="2"/>
+          <!-- bridges -->
+          <g fill="#8f959b" stroke="#50565c" stroke-width="1.4" stroke-linejoin="round" opacity=".95">
+            <path d="M92 132 L160 96 L206 120 L176 170 L120 178 Z"/>
+            <path d="M262 214 L322 202 L336 250 L292 296 L248 278 Z"/>
+            <path d="M118 262 L176 244 L196 292 L150 322 L112 304 Z"/>
+          </g>
+          <g id="gears"></g>
+          <g id="jewels"></g>
+          <!-- balance + hairspring -->
+          <g id="balanceG"></g>
+          <!-- rotor -->
+          <g class="spin-rotor" style="transform-origin:200px 200px">
+            <path d="M84 200 A116 116 0 0 1 316 200 L284 200 A84 84 0 0 0 116 200 Z" fill="url(#rotG)" stroke="#4d5359" stroke-width="1.6" opacity=".96"/>
+            <path d="M84 200 A116 116 0 0 1 316 200 Z" fill="url(#rotG)" stroke="#4d5359" stroke-width="1.6" opacity=".96"/>
+            <path d="M104 190 A96 96 0 0 1 296 190" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1"/>
+            <path d="M126 176 A74 74 0 0 1 274 176" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="1"/>
+            <circle cx="200" cy="200" r="15" fill="#c9ced2" stroke="#4d5359" stroke-width="1.4"/>
+            <circle cx="200" cy="200" r="5" fill="#2b2f34"/>
+          </g>
+        </svg>
+        <figcaption>Fig. 02 &mdash; Through the case back (illustration)</figcaption>
+      </figure>
+
+      <div class="bignums reveal">
+        <div class="bignum"><b>24</b><span>Jewels</span><p>Inside the 4R34 movement.</p></div>
+        <div class="bignum"><b>42.5<small>mm</small></b><span>Stainless steel case</span><p>Case diameter, 13.6 mm thick.</p></div>
+        <div class="bignum"><b>See&#8209;through</b><span>Case back</span><p>So you can admire the movement at work.</p></div>
+        <div class="bignum"><b>Lume</b><span>Luminous hands &amp; markers</span><p>LumiBrite, for reading the time in the dark.</p></div>
+      </div>
+    </div>
+
+    <p class="spec-title reveal"><span>Full specification</span><span>SSK003K1</span></p>
+    <dl class="spec-list reveal">
+      <div><dt>Collection</dt><dd>Seiko 5 Sports (SKX series)</dd></div>
+      <div><dt>Calibre</dt><dd>4R34</dd></div>
+      <div><dt>Movement</dt><dd>Automatic with manual winding</dd></div>
+      <div><dt>Power reserve</dt><dd>Approx. 41 hours</dd></div>
+      <div><dt>Jewels</dt><dd>24</dd></div>
+      <div><dt>Functions</dt><dd>24-hour hand, stop-second, date</dd></div>
+      <div><dt>Case material</dt><dd>Stainless steel</dd></div>
+      <div><dt>Case diameter</dt><dd>42.5 mm</dd></div>
+      <div><dt>Thickness</dt><dd>13.6 mm</dd></div>
+      <div><dt>Lug-to-lug</dt><dd>46.0 mm</dd></div>
+      <div><dt>Lug width</dt><dd>22 mm</dd></div>
+      <div><dt>Crystal</dt><dd>Hardlex</dd></div>
+      <div><dt>Bezel</dt><dd>Rotating, 24-hour scale</dd></div>
+      <div><dt>Case back</dt><dd>See-through, screw-down</dd></div>
+      <div><dt>Luminescence</dt><dd>LumiBrite on hands &amp; indexes</dd></div>
+      <div><dt>Clasp</dt><dd>Three-fold, push-button release</dd></div>
+      <div><dt>Water resistance</dt><dd>10 bar</dd></div>
+      <div><dt>Magnetic resistance</dt><dd>4,800 A/m</dd></div>
+    </dl>
+    <p class="src reveal">Source: Seiko Watch Corporation product specifications and the Seiko 4R34 instruction manual. Figures are as published by Seiko.</p>
+  </div>
+</section>
+
+<!-- ============ 04 CARE ============ -->
+<section class="sec on-cream" id="care" aria-labelledby="care-title">
+  <div class="wrap">
+    <p class="label reveal">Section 04 &mdash; Care &amp; handling</p>
+    <h2 class="h2 reveal" id="care-title">Taking care of <em>your watch</em></h2>
+    <p class="lede reveal">A short list of habits that keep an automatic happy for a long time.</p>
+
+    <div class="care-grid">
+      <div class="care-col do reveal">
+        <h3>Do <small>Good habits</small></h3>
+        <ul>
+          <li><span class="mark" aria-hidden="true"></span><div><strong>Keep it away from strong magnetic fields</strong><span class="t">Speakers, magnetic clasps and chargers are the usual suspects.</span></div></li>
+          <li><span class="mark" aria-hidden="true"></span><div><strong>Push the crown fully in before water</strong><span class="t">Every time, before a shower, a swim or a rinse.</span></div></li>
+          <li><span class="mark" aria-hidden="true"></span><div><strong>Wipe it with a soft cloth</strong><span class="t">Keeps the case and bracelet clean.</span></div></li>
+          <li><span class="mark" aria-hidden="true"></span><div><strong>Have its water resistance checked periodically</strong><span class="t">Seals age, so a watchmaker's check now and then is worth it.</span></div></li>
+        </ul>
+      </div>
+      <div class="care-col dont reveal">
+        <h3>Don't <small>Avoid these</small></h3>
+        <ul>
+          <li><span class="mark" aria-hidden="true"></span><div><strong>Don't adjust the date between 9 PM and 3 AM</strong><span class="t">The date mechanism is engaged during that window.</span></div></li>
+          <li><span class="mark" aria-hidden="true"></span><div><strong>Don't operate the crown underwater</strong><span class="t">Wait until you're dry and out of the water.</span></div></li>
+          <li><span class="mark" aria-hidden="true"></span><div><strong>Avoid unnecessary hard impacts</strong><span class="t">Knocks against doorframes and hard surfaces add up.</span></div></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rate reveal">
+      <div><span>Water resistance</span><b>10 bar</b><p>As rated by Seiko for this model.</p></div>
+      <div><span>Magnetic resistance</span><b>4,800 A/m</b><p>Good, but not a licence to park it on a magnet.</p></div>
+      <div><span>Daily rate</span><b>+45 to &minus;35 sec</b><p>Seiko's stated accuracy for the 4R34 when worn at 5&ndash;35&nbsp;&deg;C. It's a mechanical watch, so a little drift is normal.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 LINKS ============ -->
+<section class="sec on-navy" id="links" aria-labelledby="links-title">
+  <div class="wrap">
+    <p class="label reveal">Section 05 &mdash; Resources</p>
+    <h2 class="h2 reveal" id="links-title">I also found some links for you!!</h2>
+
+    <div class="res-grid">
+      <article class="res reveal">
+        <a class="thumb" href="https://youtu.be/kn-aMyUrrzk?si=Iz_GjtAnpbszA746" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+          <div class="thumb-fb"><span>Video 01</span></div>
+          <img src="https://i.ytimg.com/vi/kn-aMyUrrzk/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">
+          <span class="play"></span>
+        </a>
+        <div class="res-body">
+          <span class="res-no">Video 01</span>
+          <h3>About the watch</h3>
+          <p>A general introduction to the Seiko 5 Sports GMT.</p>
+          <a class="btn" href="https://youtu.be/kn-aMyUrrzk?si=Iz_GjtAnpbszA746" target="_blank" rel="noopener noreferrer">Watch the video <span class="sr-only">(opens YouTube in a new tab)</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 11L11 3M5 3h6v6"/></svg></a>
+        </div>
+      </article>
+
+      <article class="res reveal">
+        <a class="thumb" href="https://youtu.be/g7u_kKGp-20?si=WIb1kT6WlE3KXGvL" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+          <div class="thumb-fb"><span>Video 02</span></div>
+          <img src="https://i.ytimg.com/vi/g7u_kKGp-20/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">
+          <span class="play"></span>
+        </a>
+        <div class="res-body">
+          <span class="res-no">Video 02</span>
+          <h3>How to adjust the band size</h3>
+          <p>A guide to adjusting the bracelet size.</p>
+          <a class="btn" href="https://youtu.be/g7u_kKGp-20?si=WIb1kT6WlE3KXGvL" target="_blank" rel="noopener noreferrer">Watch the video <span class="sr-only">(opens YouTube in a new tab)</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 11L11 3M5 3h6v6"/></svg></a>
+        </div>
+      </article>
+
+      <article class="res reveal">
+        <a class="thumb" href="https://youtu.be/tRNBwcgRryU?si=koNkFPDduW_yXFBd" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+          <div class="thumb-fb"><span>Video 03</span></div>
+          <img src="https://i.ytimg.com/vi/tRNBwcgRryU/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">
+          <span class="play"></span>
+        </a>
+        <div class="res-body">
+          <span class="res-no">Video 03</span>
+          <h3>How to set the time &amp; date</h3>
+          <p>A guide to setting the watch correctly.</p>
+          <a class="btn" href="https://youtu.be/tRNBwcgRryU?si=koNkFPDduW_yXFBd" target="_blank" rel="noopener noreferrer">Watch the video <span class="sr-only">(opens YouTube in a new tab)</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 11L11 3M5 3h6v6"/></svg></a>
+        </div>
+      </article>
+
+      <article class="res reveal">
+        <a class="thumb" href="https://youtu.be/Hhh-XX-Qzqs?si=35lRyg8w7L4lsmfb" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+          <div class="thumb-fb"><span>Video 04</span></div>
+          <img src="https://i.ytimg.com/vi/Hhh-XX-Qzqs/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">
+          <span class="play"></span>
+        </a>
+        <div class="res-body">
+          <span class="res-no">Video 04</span>
+          <h3>Additional watch resource</h3>
+          <p>One more video to keep handy alongside the three guides.</p>
+          <a class="btn" href="https://youtu.be/Hhh-XX-Qzqs?si=35lRyg8w7L4lsmfb" target="_blank" rel="noopener noreferrer">Watch the video <span class="sr-only">(opens YouTube in a new tab)</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 11L11 3M5 3h6v6"/></svg></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-brand">Seiko 5 Sports GMT <span>SSK003K1</span></div>
+    <hr>
+    <p>An unofficial owner's guide, made as a handy reference. Specifications are taken from Seiko Watch Corporation's published product information and the 4R34 instruction manual. For anything important, the manual that came with the watch is the final word. Not affiliated with or endorsed by Seiko.</p>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="Back to top">
+  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 14V2M3 7l5-5 5 5"/></svg>
+</button>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---- Optional: point this at a photo of the watch (URL or relative path).
+          If it loads, it replaces the illustration; if not, the illustration stays. ---- */
+  var CONFIG = { watchPhoto: "" };
+
+  document.documentElement.classList.add('js');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var NS = 'http://www.w3.org/2000/svg';
+  function $(s,c){return (c||document).querySelector(s);}
+  function $$(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s));}
+  function el(name,attrs,parent){var e=document.createElementNS(NS,name);for(var k in attrs){e.setAttribute(k,attrs[k]);}if(parent)parent.appendChild(e);return e;}
+  function polar(cx,cy,r,deg){var a=deg*Math.PI/180;return [cx+r*Math.sin(a),cy-r*Math.cos(a)];}
+  function pad(n){return (n<10?'0':'')+n;}
+
+  /* ================= HERO WATCH ================= */
+  (function buildWatch(){
+    var cx=250, cy=400;
+    var brace=$('#braceLinks');
+    if(brace){
+      for(var y=-4;y<=804;y+=46){
+        if(y>196&&y<604)continue;
+        el('line',{x1:154,x2:346,y1:y,y2:y,stroke:'#586068','stroke-width':1.4},brace);
+        el('line',{x1:154,x2:346,y1:y+1.8,y2:y+1.8,stroke:'rgba(255,255,255,.4)','stroke-width':1},brace);
+      }
+    }
+    var bz=$('#bezelMarks');
+    if(bz){
+      for(var i=0;i<120;i++){
+        var p1=polar(cx,cy,184,i*3), p2=polar(cx,cy,i%5===0?178:180.5,i*3);
+        el('line',{x1:p1[0],y1:p1[1],x2:p2[0],y2:p2[1],stroke:'rgba(255,255,255,.22)','stroke-width':1},bz);
+      }
+      for(var h=1;h<=24;h++){
+        var ang=h*15, pos=polar(cx,cy,167,ang);
+        if(h%2===0){
+          var t=el('text',{x:pos[0],y:pos[1],'text-anchor':'middle','dominant-baseline':'central','font-family':'IBM Plex Mono, monospace','font-size':12,'font-weight':500,fill:'#fff',transform:'rotate('+ang+' '+pos[0]+' '+pos[1]+')'},bz);
+          t.textContent=String(h);
+        } else {
+          el('circle',{cx:pos[0],cy:pos[1],r:1.8,fill:'#fff'},bz);
+        }
+      }
+    }
+    var dm=$('#dialMarks');
+    if(dm){
+      for(var m=0;m<60;m++){
+        var a=polar(cx,cy,144,m*6), b=polar(cx,cy,m%5===0?138:140.5,m*6);
+        el('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:'rgba(255,255,255,.75)','stroke-width':m%5===0?1.2:.8},dm);
+      }
+      for(var k=0;k<12;k++){
+        if(k===3)continue;
+        var g=el('g',{transform:'rotate('+(k*30)+' '+cx+' '+cy+')'},dm);
+        var xs=(k===0)?[237,251]:[244.5];
+        var w=(k===0)?10:11;
+        xs.forEach(function(x){
+          el('rect',{x:x,y:265,width:w,height:34,fill:'#eef1f4',stroke:'#8995a8','stroke-width':.8},g);
+          el('rect',{x:x+2,y:268,width:w-4,height:28,fill:'#f6fbe9'},g);
+        });
+      }
+    }
+  })();
+
+  /* optional real photo */
+  (function(){
+    if(!CONFIG.watchPhoto)return;
+    var img=$('#watchPhoto'), svg=$('#watchSvg');
+    if(!img||!svg)return;
+    img.onload=function(){img.hidden=false;svg.style.display='none';};
+    img.onerror=function(){img.hidden=true;};
+    img.src=CONFIG.watchPhoto;
+  })();
+
+  /* ================= LIVE TIME ================= */
+  var hHour=$('#hHour'), hMin=$('#hMin'), hSec=$('#hSec'), hGmt=$('#hGmt');
+  var dateText=$('#dateText'), navClock=$('#navClock');
+  var lastSecond=-1, lastMinute=-1;
+  function rot(node,deg){if(node)node.setAttribute('transform','rotate('+deg.toFixed(2)+' 250 400)');}
+  function tick(){
+    if(document.hidden)return;
+    var d=new Date(), s=d.getSeconds(), mi=d.getMinutes(), h=d.getHours(), ms=d.getMilliseconds();
+    /* the 4R34 beats 6 times a second, so the seconds hand steps in sixths */
+    var sec = reduce ? s : s + Math.floor(ms/(1000/6))/6;
+    rot(hSec, sec*6);
+    if(mi!==lastMinute||reduce){
+      rot(hMin, (mi + s/60)*6);
+      rot(hHour, ((h%12) + mi/60)*30);
+      rot(hGmt, ((h + mi/60)/24)*360);
+      if(dateText)dateText.textContent=String(d.getDate());
+    }
+    if(s!==lastSecond){
+      lastSecond=s;
+      rot(hMin, (mi + s/60)*6);
+      rot(hHour, ((h%12) + mi/60 + s/3600)*30);
+      rot(hGmt, ((h + mi/60 + s/3600)/24)*360);
+      if(navClock)navClock.textContent=pad(h)+':'+pad(mi)+':'+pad(s);
+    }
+    if(mi!==lastMinute){lastMinute=mi;renderGmt();}
+  }
+  setInterval(tick, reduce?1000:1000/6);
+  document.addEventListener('visibilitychange',tick);
+
+  /* ================= POWER RESERVE ================= */
+  (function(){
+    var range=$('#prRange'); if(!range)return;
+    var RESERVE=41;
+    var fill=$('#prFill'), out=$('#prOut'), rem=$('#prRem'), status=$('#prStatus'), note=$('#prNote'), ticks=$('#prTicks');
+    [0,10,20,30,41].forEach(function(v){
+      var t=document.createElement('div');t.className='gauge-tick';t.style.left=(v/RESERVE*100)+'%';
+      var sp=document.createElement('span');sp.textContent=v+'h';t.appendChild(sp);ticks.appendChild(t);
+    });
+    function update(){
+      var h=Number(range.value);
+      var left=Math.max(0,RESERVE-h);
+      fill.style.width=(left/RESERVE*100)+'%';
+      out.textContent=h+' h';
+      rem.textContent=(left>0?left:0)+' h';
+      if(left<=0){
+        status.textContent='Stopped';
+        note.textContent='It has run out of reserve. A few turns of the crown (or some time on your wrist) gets it going again. Totally normal.';
+      } else if(left<=8){
+        status.textContent='Running low';
+        note.textContent='Still ticking, but not for long. A little time on your wrist tops it back up.';
+      } else {
+        status.textContent='Running';
+        note.textContent='Approximate, based on Seiko\u2019s stated power reserve of approx. 41 hours.';
+      }
+      $$('.chip').forEach(function(c){c.setAttribute('aria-pressed',String(Number(c.dataset.h)===h));});
+    }
+    range.addEventListener('input',update);
+    $$('.chip').forEach(function(c){c.addEventListener('click',function(){range.value=c.dataset.h;update();});});
+    update();
+  })();
+
+  /* ================= GMT DIAL ================= */
+  var gmtRange=$('#gmtRange'), gmtSvg=$('#gmtSvg'), gmtHandG=null, gmtHomeG=null;
+  (function buildGmt(){
+    if(!gmtSvg)return;
+    var C=180;
+    el('circle',{cx:C,cy:C,r:174,fill:'#101C2C',stroke:'#B69A62','stroke-width':1.5},gmtSvg);
+    el('circle',{cx:C,cy:C,r:168,fill:'none',stroke:'rgba(243,239,229,.25)','stroke-width':1},gmtSvg);
+    var a1=polar(C,C,150,270), a2=polar(C,C,150,90);
+    el('path',{d:'M'+a1[0]+' '+a1[1]+' A150 150 0 0 1 '+a2[0]+' '+a2[1],fill:'none',stroke:'#0a131f','stroke-width':16},gmtSvg);
+    el('path',{d:'M'+a2[0]+' '+a2[1]+' A150 150 0 0 1 '+a1[0]+' '+a1[1],fill:'none',stroke:'#2a4263','stroke-width':16},gmtSvg);
+    for(var h=0;h<24;h++){
+      var p=polar(C,C,166,h*15), q=polar(C,C,h%6===0?154:159,h*15);
+      el('line',{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:'#F3EFE5','stroke-width':h%6===0?1.6:1,opacity:.8},gmtSvg);
+    }
+    for(var n=0;n<24;n+=2){
+      var pos=polar(C,C,122,n*15);
+      var t=el('text',{x:pos[0],y:pos[1],'text-anchor':'middle','dominant-baseline':'central','font-family':'IBM Plex Mono, monospace','font-size':13,fill:'#F3EFE5'},gmtSvg);
+      t.textContent=String(n===0?24:n);
+    }
+    var lt=el('text',{x:C,y:C-62,'text-anchor':'middle','font-family':'IBM Plex Mono, monospace','font-size':8,'letter-spacing':2,fill:'#A7A7A0'},gmtSvg);lt.textContent='NIGHT';
+    var lb=el('text',{x:C,y:C+72,'text-anchor':'middle','font-family':'IBM Plex Mono, monospace','font-size':8,'letter-spacing':2,fill:'#A7A7A0'},gmtSvg);lb.textContent='DAY';
+    gmtHomeG=el('g',{},gmtSvg);
+    el('circle',{cx:C,cy:C-150,r:6,fill:'#B69A62',stroke:'#101C2C','stroke-width':2},gmtHomeG);
+    gmtHandG=el('g',{},gmtSvg);
+    el('line',{x1:C,y1:C+22,x2:C,y2:C-86,stroke:'#C8312B','stroke-width':3},gmtHandG);
+    el('polygon',{points:C+','+(C-112)+' '+(C+8)+','+(C-84)+' '+(C-8)+','+(C-84),fill:'#C8312B'},gmtHandG);
+    el('circle',{cx:C,cy:C,r:6,fill:'#F3EFE5'},gmtSvg);
+  })();
+
+  function fmtOffset(off){
+    var a=Math.abs(off), hh=Math.floor(a), mm=Math.round((a-hh)*60);
+    if(off===0)return 'the same time as you';
+    var s=hh+' h'+(mm?(' '+mm+' min'):'');
+    return s+(off>0?' ahead of you':' behind you');
+  }
+  function renderGmt(){
+    if(!gmtRange||!gmtHandG)return;
+    var off=Number(gmtRange.value), d=new Date();
+    var home=d.getHours()+d.getMinutes()/60;
+    var t2=new Date(d.getTime()+off*3600000);
+    var away=t2.getHours()+t2.getMinutes()/60;
+    gmtHandG.setAttribute('transform','rotate('+(away/24*360).toFixed(2)+' 180 180)');
+    gmtHomeG.setAttribute('transform','rotate('+(home/24*360).toFixed(2)+' 180 180)');
+    $('#gmtOut').textContent=fmtOffset(off);
+    $('#gmtHome').textContent=pad(d.getHours())+':'+pad(d.getMinutes());
+    var sd=new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime();
+    var s2=new Date(t2.getFullYear(),t2.getMonth(),t2.getDate()).getTime();
+    var diff=Math.round((s2-sd)/86400000);
+    $('#gmtAway').textContent=pad(t2.getHours())+':'+pad(t2.getMinutes())+(diff>0?' +1 day':diff<0?' \u22121 day':'');
+  }
+  if(gmtRange){gmtRange.addEventListener('input',renderGmt);renderGmt();}
+
+  /* ================= MOVEMENT ILLUSTRATION ================= */
+  (function buildMovement(){
+    var svg=$('#moveSvg'); if(!svg)return;
+    var notch=$('#notches',svg);
+    for(var i=0;i<48;i++){
+      var p=polar(200,200,188,i*7.5), q=polar(200,200,172,i*7.5);
+      el('line',{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:'rgba(40,44,48,.55)','stroke-width':3},notch);
+    }
+    function gear(cx,cy,ro,ri,n,cls,fill){
+      var step=2*Math.PI/n, d='';
+      for(var i=0;i<n;i++){
+        var a=i*step, pts=[[a-.24*step,ri],[a-.13*step,ro],[a+.13*step,ro],[a+.24*step,ri]];
+        for(var j=0;j<4;j++){
+          var x=cx+pts[j][1]*Math.sin(pts[j][0]), y=cy-pts[j][1]*Math.cos(pts[j][0]);
+          d+=(i===0&&j===0?'M':'L')+x.toFixed(1)+' '+y.toFixed(1)+' ';
+        }
+      }
+      d+='Z';
+      var g=el('g',{'class':cls},$('#gears',svg));
+      g.style.transformOrigin=cx+'px '+cy+'px';
+      el('path',{d:d,fill:fill,stroke:'#4d5359','stroke-width':1.2},g);
+      el('circle',{cx:cx,cy:cy,r:ri*.62,fill:'none',stroke:'#4d5359','stroke-width':1.1},g);
+      for(var s=0;s<4;s++){var e=polar(cx,cy,ri*.62,s*90);el('line',{x1:cx,y1:cy,x2:e[0],y2:e[1],stroke:'#4d5359','stroke-width':1.1},g);}
+      el('circle',{cx:cx,cy:cy,r:3,fill:'#2b2f34'},g);
+    }
+    gear(152,150,34,29,24,'spin-a','#c8cdd1');
+    gear(300,150,26,21,18,'spin-b','#b9bfc4');
+    gear(258,290,30,25,20,'spin-c','#c8cdd1');
+    gear(140,276,22,17,16,'spin-b','#b9bfc4');
+
+    var jw=$('#jewels',svg);
+    [[152,150],[300,150],[258,290],[140,276],[200,92],[336,226],[96,206],[200,334],[236,70],[168,206]].forEach(function(p){
+      el('circle',{cx:p[0],cy:p[1],r:7.5,fill:'#c9b27a',stroke:'#6f5d38','stroke-width':1},jw);
+      el('circle',{cx:p[0],cy:p[1],r:4.2,fill:'#b3202b',stroke:'#6b0f16','stroke-width':.8},jw);
+      el('circle',{cx:p[0]-1.2,cy:p[1]-1.4,r:1.1,fill:'rgba(255,255,255,.7)'},jw);
+    });
+
+    var bg=$('#balanceG',svg), bx=252, by=232;
+    var hs='M'+bx+' '+by;
+    for(var t=0;t<=6*Math.PI;t+=.3){var r=4+t*1.6;hs+=' L'+(bx+r*Math.cos(t)).toFixed(1)+' '+(by+r*Math.sin(t)).toFixed(1);}
+    var bal=el('g',{'class':'osc'},bg);
+    bal.style.transformOrigin=bx+'px '+by+'px';
+    el('path',{d:hs,fill:'none',stroke:'#e8dcb8','stroke-width':.9},bal);
+    el('circle',{cx:bx,cy:by,r:30,fill:'none',stroke:'#c8cdd1','stroke-width':4},bal);
+    el('circle',{cx:bx,cy:by,r:30,fill:'none',stroke:'#4d5359','stroke-width':.8},bal);
+    for(var s=0;s<3;s++){var e=polar(bx,by,30,s*120);el('line',{x1:bx,y1:by,x2:e[0],y2:e[1],stroke:'#c8cdd1','stroke-width':2.4},bal);}
+    el('circle',{cx:bx,cy:by,r:3.5,fill:'#2b2f34'},bal);
+  })();
+
+  /* ================= MENU ================= */
+  var menuBtn=$('#menuBtn'), menu=$('#menu');
+  function setMenu(open){
+    menu.classList.toggle('open',open);
+    menuBtn.setAttribute('aria-expanded',String(open));
+    menu.setAttribute('aria-hidden',String(!open));
+    menuBtn.textContent=open?'Close':'Menu';
+    document.body.classList.toggle('no-scroll',open);
+  }
+  menuBtn.addEventListener('click',function(){setMenu(!menu.classList.contains('open'));});
+  $$('a',menu).forEach(function(a){a.addEventListener('click',function(){setMenu(false);});});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&menu.classList.contains('open')){setMenu(false);menuBtn.focus();}});
+  window.addEventListener('resize',function(){if(window.innerWidth>=960&&menu.classList.contains('open'))setMenu(false);});
+
+  /* ================= SCROLL SPY + REVEAL ================= */
+  var links=$$('.nav-links a');
+  if('IntersectionObserver' in window){
+    var spy=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          links.forEach(function(a){a.setAttribute('aria-current',a.dataset.spy===en.target.id?'true':'false');});
+        }
+      });
+    },{rootMargin:'-45% 0px -50% 0px'});
+    $$('main > section[id]').forEach(function(s){spy.observe(s);});
+
+    var rv=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');rv.unobserve(en.target);}});
+    },{rootMargin:'0px 0px -8% 0px',threshold:.08});
+    $$('.reveal').forEach(function(n){rv.observe(n);});
+  } else {
+    $$('.reveal').forEach(function(n){n.classList.add('in');});
+  }
+
+  /* ================= BACK TO TOP ================= */
+  var toTop=$('#toTop'), ticking=false;
+  function onScroll(){
+    if(ticking)return;ticking=true;
+    requestAnimationFrame(function(){toTop.classList.toggle('show',window.scrollY>700);ticking=false;});
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  toTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});});
+  onScroll();
+
+  tick();
+})();
+</script>
+</body>
+</html>
